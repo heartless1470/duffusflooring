@@ -366,6 +366,7 @@ export default function Contact() {
           </div>
         </div>
 
+        <p className="contact-privacy-notice" style={{ fontSize: '.85rem', marginBottom: '1rem' }}>Your enquiry and contact details are shared with Duffus Flooring to respond to your request, including through its business WhatsApp notifications when enabled. Please do not include sensitive personal or financial information.</p>
         <button type="submit" className="submit-btn" disabled={submitting}>
           {submitting ? 'Sending...' : 'Send Message'}
         </button>
