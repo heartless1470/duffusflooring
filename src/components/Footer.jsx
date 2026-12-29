@@ -20,15 +20,15 @@ export default function Footer() {
           <div className="footer-col" data-aos="fade-up" data-aos-delay="300">
             <h3>Contact Info</h3>
             <div className="contact-details">
-              <p><i className="fas fa-phone"></i> <span>+1 (876) 314-1008 / +1 (876) 384-4916</span></p>
-              <p><i className="fas fa-envelope"></i> <span><a href="mailto:duffusflooring@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>duffusflooring@gmail.com</a></span></p>
+              <p><span aria-hidden="true">☎</span> <span><a href="tel:+18763141008">+1 (876) 314-1008</a> / <a href="tel:+18763844916">+1 (876) 384-4916</a></span></p>
+              <p><span aria-hidden="true">✉</span> <span><a href="mailto:duffusflooring@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>duffusflooring@gmail.com</a></span></p>
               {/*
               <p><i className="fas fa-map-marker-alt"></i> Your City, State</p>
               */}
             </div>
             <div className="social-links">
-              <a href="https://www.facebook.com/duffus.flooring1" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a>
-              <a href="https://www.instagram.com/duffusflooring/" target="_blank" rel="noopener noreferrer"><i className="fab fa-instagram"></i></a>
+              <a aria-label="Facebook" href="https://www.facebook.com/duffus.flooring1" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+              <a aria-label="Instagram" href="https://www.instagram.com/duffusflooring/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
               
             </div>
           </div>

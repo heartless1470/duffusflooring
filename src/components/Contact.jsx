@@ -275,7 +275,7 @@ export default function Contact() {
         <div className="contact-info-card">
           <div className="icon">📞</div>
           <h3>Phone</h3>
-          <span>+1 (876) 314-1008 / +1 (876) 384-4916</span>
+          <span><a href="tel:+18763141008">+1 (876) 314-1008</a><br/><a href="tel:+18763844916">+1 (876) 384-4916</a></span>
         </div>
       </div>
 

@@ -58,24 +58,24 @@ export default function LeaveReview() {
   }
 
   return (
-    <section className="section-padding container" style={{ color: '#fff' }}>
+    <section className="section-padding container" style={{ color: 'var(--ink)' }}>
       <h2 className="section-title">Leave a Review</h2>
-      <p style={{ color: '#ddd' }}>Share your experience — you can optionally add a photo of the finished floor.</p>
+      <p style={{ color: 'var(--muted)' }}>Share your experience — you can optionally add a photo of the finished floor.</p>
 
       <div style={{ maxWidth: 720 }}>
-        <form onSubmit={handleSubmit}>
-          <label style={{ display: 'block', marginTop: 10, color: '#ddd' }}>Name</label>
+        <form className="review-form" onSubmit={handleSubmit}>
+          <label style={{ display: 'block', marginTop: 10, color: 'var(--muted)' }}>Name</label>
           <input value={name} onChange={e => setName(e.target.value)} required style={{ width: '100%', padding: 8, borderRadius: 6, border: 'none', marginTop: 6 }} />
 
-          <label style={{ display: 'block', marginTop: 10, color: '#ddd' }}>Rating</label>
+          <label style={{ display: 'block', marginTop: 10, color: 'var(--muted)' }}>Rating</label>
           <select value={rating} onChange={e => setRating(Number(e.target.value))} style={{ width: '100%', padding: 8, borderRadius: 6, border: 'none', marginTop: 6 }}>
             {[5,4,3,2,1].map(n => <option key={n} value={n}>{n} star{n>1?'s':''}</option>)}
           </select>
 
-          <label style={{ display: 'block', marginTop: 10, color: '#ddd' }}>Review</label>
+          <label style={{ display: 'block', marginTop: 10, color: 'var(--muted)' }}>Review</label>
           <textarea value={text} onChange={e => setText(e.target.value)} required style={{ width: '100%', padding: 8, borderRadius: 6, border: 'none', marginTop: 6, minHeight: 140 }} />
 
-          <label style={{ display: 'block', marginTop: 10, color: '#ddd' }}>Optional Image</label>
+          <label style={{ display: 'block', marginTop: 10, color: 'var(--muted)' }}>Optional Image</label>
           <input type="file" accept="image/png,image/jpeg,image/webp" onChange={e => handleFileChange(e.target.files?.[0] || null)} style={{ marginTop: 6 }} />
           {fileError && <div style={{color:'#ffb3b3', marginTop:6}}>{fileError}</div>}
           {preview && <div style={{marginTop:10}}><img src={preview} alt="preview" style={{maxWidth:'100%', borderRadius:6}} /></div>}

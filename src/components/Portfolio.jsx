@@ -597,7 +597,7 @@ export default function Portfolio() {
                         className="album-card"
                         aria-label={`Open ${project.title} with ${count} items`}
                       >
-                        <img src={thumb} alt={project.title} onError={(e) => { e.target.src = '/hero.jpg' }} />
+                        <img loading="lazy" src={thumb} alt={project.title} onError={(e) => { e.target.src = '/hero.jpg' }} />
                         <div className="album-overlay">
                           <h3>{project.title}</h3>
                           {project.type && <span className="project-type-badge">{project.type}</span>}
@@ -606,7 +606,7 @@ export default function Portfolio() {
                       </a>
                     ) : (
                       <div className="album-card">
-                        <img src={thumb} alt={project.title} onError={(e) => { e.target.src = '/hero.jpg' }} />
+                        <img loading="lazy" src={thumb} alt={project.title} onError={(e) => { e.target.src = '/hero.jpg' }} />
                         <div className="album-overlay">
                           <h3>{project.title}</h3>
                           {project.type && <span className="project-type-badge">{project.type}</span>}
@@ -667,7 +667,7 @@ export default function Portfolio() {
                     </>
                   ) : (
                     <img
-                      src={encodeURI(`/${file}`)}
+                      loading="lazy" src={encodeURI(`/${file}`)}
                       alt={name}
                       onClick={() => window.dispatchEvent(new CustomEvent('open-lightbox', { detail: { src: encodeURI(`/${file}`), alt: name } }))}
                       onError={(e) => { e.target.src = '/hero.jpg' }}
@@ -715,7 +715,7 @@ export default function Portfolio() {
                   }}
                 >
                   <img
-                    src={fullUrl}
+                    loading="lazy" src={fullUrl}
                     alt={name}
                     onClick={() => window.dispatchEvent(new CustomEvent('open-lightbox', { detail: { src: fullUrl, alt: name } }))}
                     onError={(e) => { e.target.src = '/hero.jpg' }}
