@@ -20,8 +20,8 @@ export default function Footer() {
           <div className="footer-col" data-aos="fade-up" data-aos-delay="300">
             <h3>Contact Info</h3>
             <div className="contact-details">
-              <p><span aria-hidden="true">☎</span> <span><a href="tel:+18763141008">+1 (876) 314-1008</a> / <a href="tel:+18763844916">+1 (876) 384-4916</a></span></p>
-              <p><span aria-hidden="true">✉</span> <span><a href="mailto:duffusflooring@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>duffusflooring@gmail.com</a></span></p>
+              <p><span className="footer-contact-label" aria-hidden="true">T</span> <span><a href="tel:+18763141008">+1 (876) 314-1008</a> / <a href="tel:+18763844916">+1 (876) 384-4916</a></span></p>
+              <p><span className="footer-contact-label" aria-hidden="true">E</span> <span><a href="mailto:duffusflooring@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>duffusflooring@gmail.com</a></span></p>
               {/*
               <p><i className="fas fa-map-marker-alt"></i> Your City, State</p>
               */}

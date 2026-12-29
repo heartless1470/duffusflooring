@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { getErrorMessage, parseApiError, resolveApiPath } from '../lib/api'
 
+const serviceOptions = ['Hardwood Installation', 'Hardwood Refinishing', 'Vinyl Flooring', 'Tile Installation', 'Deck Installation', 'Commercial Flooring', 'Subfloor Repair', 'General Inquiry']
+function requestedService() {
+  try { const service = decodeURIComponent(window.location.hash.split('/').slice(1).join('/')); return serviceOptions.includes(service) ? service : '' } catch { return '' }
+}
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: '',
+    service: requestedService(),
     message: ''
   })
   const [submitting, setSubmitting] = useState(false)

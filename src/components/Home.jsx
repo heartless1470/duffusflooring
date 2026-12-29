@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { getAllReviews, resolveAssetUrl } from '../lib/reviews'
+import ProjectShowcase from './ProjectShowcase'
 
 export default function Home() {
   const [featured, setFeatured] = useState([])
   const [current, setCurrent] = useState(0)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     let mounted = true
@@ -17,23 +17,19 @@ export default function Home() {
     return () => { mounted = false }
   }, [])
 
-  useEffect(() => {
-    if (paused || featured.length <= 1) return
-    const id = setInterval(() => setCurrent(c => (c + 1) % featured.length), 4000)
-    return () => clearInterval(id)
-  }, [featured, paused])
+
 
   return (
     <>
       <section id="home" className="hero">
         <div className="hero-layout container">
           <div className="hero-content">
-            <span className="eyebrow">Residential &amp; commercial flooring</span>
-            <h1>Elevate your space with <em>premium flooring.</em></h1>
+            <span className="eyebrow">Duffus Flooring • Residential &amp; commercial</span>
+            <h1>Elevate your space.<br/><em>From the floor up.</em></h1>
             <p>Expert craftsmanship in Hardwood, Tile, and Luxury Vinyl. Transforming homes with timeless elegance and modern durability.</p>
             <div className="hero-buttons">
-              <a href="#portfolio" className="btn btn-primary">View our work <span aria-hidden="true">↗</span></a>
-              <a href="#contact" className="btn btn-outline">Get a quote</a>
+              <a href="#contact" className="btn btn-primary">Get a quote <span aria-hidden="true">↗</span></a>
+              <a href="#portfolio" className="btn btn-outline">Explore our work</a>
             </div>
             <div className="hero-proof"><strong>25+</strong><span>Years of hands-on<br/>industry experience</span></div>
           </div>
@@ -49,27 +45,30 @@ export default function Home() {
         <div className="container">
           <div className="section-intro"><span className="eyebrow">01 / Services</span><h2 className="section-title">Our Expertise</h2><p>Flooring solutions for every space.</p></div>
           <div className="services-grid">
-            <div className="service-card" data-aos="fade-up" data-aos-delay="100">
+            <article className="service-card material-card" data-aos="fade-up" data-aos-delay="100">
+              <img className="material-photo" src="/bedroom hardwood/621140552_17924151783069573_2879626915241593870_n.webp" alt="Hardwood flooring completed by Duffus Flooring" loading="lazy"/>
               <div className="icon-box">
                 <svg className="material-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20 20 4M4 13l9-9M11 20l9-9M4 20h16V4H4z"/></svg>
               </div>
               <h3>Hardwood Flooring</h3>
-              <p>Timeless elegance and durability. We specialize in installation, refinishing, and repairs of all hardwood types.</p>
-            </div>
-            <div className="service-card" data-aos="fade-up" data-aos-delay="200">
+              <p>Timeless elegance and durability. We specialize in installation, refinishing, and repairs of all hardwood types.</p><a href="#contact/Hardwood%20Installation" className="material-link">Enquire about hardwood ↗</a>
+            </article>
+            <article className="service-card material-card" data-aos="fade-up" data-aos-delay="200">
+              <img className="material-photo" src="/Vinyl/4080e37c-9b1e-4778-8d74-ddfe6adb41e8.jpg" alt="Vinyl flooring in the Duffus Flooring portfolio" loading="lazy"/>
               <div className="icon-box">
                 <svg className="material-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
               </div>
               <h3>Luxury Vinyl</h3>
-              <p>Modern, waterproof, and stylish. Perfect for high-traffic areas without compromising on aesthetics.</p>
-            </div>
-            <div className="service-card" data-aos="fade-up" data-aos-delay="300">
+              <p>Modern, waterproof, and stylish. Perfect for high-traffic areas without compromising on aesthetics.</p><a href="#contact/Vinyl%20Flooring" className="material-link">Enquire about vinyl ↗</a>
+            </article>
+            <article className="service-card material-card" data-aos="fade-up" data-aos-delay="300">
+              <div className="tile-pattern" aria-hidden="true"></div>
               <div className="icon-box">
                 <svg className="material-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M3 12h18"/></svg>
               </div>
               <h3>Tile &amp; Stone</h3>
-              <p>Custom tile work for kitchens, bathrooms, and entryways. Precision installation for a flawless finish.</p>
-            </div>
+              <p>Custom tile work for kitchens, bathrooms, and entryways. Precision installation for a flawless finish.</p><a href="#contact/Tile%20Installation" className="material-link">Enquire about tile ↗</a>
+            </article>
           </div>
           <div className="text-center mt-5" data-aos="fade-up">
             <a href="#services" className="btn btn-secondary">View All Services</a>
@@ -95,32 +94,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="portfolio" className="featured-projects section-padding">
-        <div className="container">
-          <div className="section-intro"><span className="eyebrow">03 / Portfolio</span><h2 className="section-title">Featured Projects</h2><p>Explore our actual completed flooring projects.</p></div>
-          <div className="project-grid">
-            <a href="#portfolio/roof%20top%20deck" className="project-item project-link always-show" data-aos="zoom-in" data-aos-delay="100">
-              <img src="/hero.jpg" alt="Roof Top Deck" />
-              <div className="project-overlay">
-                <h3>Roof Top Deck</h3>
-                <p>Rooftop Deck Installation</p>
-                <span className="view-project-btn" aria-hidden="true">↗</span>
-              </div>
-            </a>
-            <a href="#portfolio/bedroom%20hardwood" className="project-item project-link always-show" data-aos="zoom-in" data-aos-delay="200">
-              <img src="/bedroom hardwood/621140552_17924151783069573_2879626915241593870_n.webp" alt="Bedroom hardwood flooring" />
-              <div className="project-overlay">
-                <h3>Bedroom Hardwood</h3>
-                <p>Classic Hardwood Refinishing</p>
-                <span className="view-project-btn" aria-hidden="true">↗</span>
-              </div>
-            </a>
-          </div>
-          <div className="text-center mt-5" data-aos="fade-up">
-            <a href="#portfolio" className="btn btn-outline-dark">View Portfolio</a>
-          </div>
-        </div>
-      </section>
+      <ProjectShowcase />
 
       <section id="testimonials" className="section-padding">
         <div className="container">
@@ -128,8 +102,6 @@ export default function Home() {
 
           <div
             style={{ position: 'relative', maxWidth: 900, margin: '0 auto', padding: 20 }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
             data-aos="fade-up"
           >
             {featured.length === 0 && <p style={{color:'var(--muted)'}}>No testimonials yet.</p>}
@@ -174,7 +146,7 @@ export default function Home() {
 
           </div>
 
-          <div className="text-center mt-4"><a href="#leave-review" className="btn btn-secondary">Leave a Review</a></div>
+          <div className="text-center mt-4"><a href="#reviews" className="btn btn-secondary">Read reviews</a> <a href="#leave-review" className="btn btn-secondary">Leave a Review</a></div>
         </div>
       </section>
       <section className="final-cta"><div className="container"><div><span className="eyebrow">Start your project</span><h2>Ready to upgrade your floors?</h2><p>Contact Duffus Flooring to discuss your project.</p></div><a href="#contact" className="btn btn-primary">Request a quote ↗</a></div></section>

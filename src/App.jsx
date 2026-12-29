@@ -11,6 +11,7 @@ import Reviews from './components/Reviews'
 import Lightbox from './components/Lightbox'
 import Admin from './components/Admin'
 import './redesign.css'
+import './studio.css'
 
 function App() {
 	const [route, setRoute] = useState(window.location.hash.replace('#', '') || 'home')
