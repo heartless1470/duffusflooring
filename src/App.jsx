@@ -10,12 +10,14 @@ import LeaveReview from './components/LeaveReview'
 import Reviews from './components/Reviews'
 import Lightbox from './components/Lightbox'
 import Admin from './components/Admin'
+import './redesign.css'
+import './studio.css'
 
 function App() {
 	const [route, setRoute] = useState(window.location.hash.replace('#', '') || 'home')
 
 	useEffect(() => {
-		const onHash = () => setRoute(window.location.hash.replace('#', '') || 'home')
+		const onHash = () => { setRoute(window.location.hash.replace('#', '') || 'home'); window.scrollTo({ top: 0, behavior: 'instant' }) }
 		window.addEventListener('hashchange', onHash)
 		return () => window.removeEventListener('hashchange', onHash)
 	}, [])
@@ -58,14 +60,14 @@ function App() {
 	}
 
 	return (
-		<>
+		<div className={isAdmin ? 'admin-shell' : 'public-site'}>
 			{!isAdmin && <Header />}
 			<main>
 				<Content />
 			</main>
 			{!isAdmin && <Lightbox />}
 			{!isAdmin && <Footer />}
-		</>
+		</div>
 	)
 }
 

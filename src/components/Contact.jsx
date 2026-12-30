@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { getErrorMessage, parseApiError, resolveApiPath } from '../lib/api'
 
+const serviceOptions = ['Hardwood Installation', 'Hardwood Refinishing', 'Vinyl Flooring', 'Tile Installation', 'Deck Installation', 'Commercial Flooring', 'Subfloor Repair', 'General Inquiry']
+function requestedService() {
+  try { const service = decodeURIComponent(window.location.hash.split('/').slice(1).join('/')); return serviceOptions.includes(service) ? service : '' } catch { return '' }
+}
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: '',
+    service: requestedService(),
     message: ''
   })
   const [submitting, setSubmitting] = useState(false)
@@ -275,7 +280,7 @@ export default function Contact() {
         <div className="contact-info-card">
           <div className="icon">📞</div>
           <h3>Phone</h3>
-          <span>+1 (876) 314-1008 / +1 (876) 384-4916</span>
+          <span><a href="tel:+18763141008">+1 (876) 314-1008</a><br/><a href="tel:+18763844916">+1 (876) 384-4916</a></span>
         </div>
       </div>
 
@@ -361,6 +366,7 @@ export default function Contact() {
           </div>
         </div>
 
+        <p className="contact-privacy-notice" style={{ fontSize: '.85rem', marginBottom: '1rem' }}>Your enquiry and contact details are shared with Duffus Flooring to respond to your request, including through its business WhatsApp notifications when enabled. Please do not include sensitive personal or financial information.</p>
         <button type="submit" className="submit-btn" disabled={submitting}>
           {submitting ? 'Sending...' : 'Send Message'}
         </button>

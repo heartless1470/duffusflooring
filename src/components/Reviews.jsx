@@ -9,19 +9,19 @@ export default function Reviews() {
   }, [])
 
   return (
-    <section className="section-padding container" style={{ color: '#fff' }}>
+    <section className="section-padding container" style={{ color: 'var(--ink)' }}>
       <h2 className="section-title">All Reviews</h2>
-      <p style={{ color: '#ddd' }}>Browse reviews from our customers. Click images to view larger.</p>
+      <p style={{ color: 'var(--muted)' }}>Browse reviews from our customers. Click images to view larger.</p>
 
       <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', marginTop: 20 }}>
-        {reviews.length === 0 && <p style={{ color: '#ddd' }}>No reviews yet.</p>}
+        {reviews.length === 0 && <p style={{ color: 'var(--muted)' }}>No reviews yet.</p>}
         {reviews.map(r => (
-          <div key={r.id} style={{ background: 'rgba(255,255,255,0.03)', padding: 14, borderRadius: 10 }} data-aos="fade-up">
+          <div key={r.id} style={{ background: 'var(--paper)', padding: 14, borderRadius: 10 }} data-aos="fade-up">
             <div>
-              <strong style={{ color: '#fff' }}>{r.name}</strong>
-              <div style={{ color: '#ffd880' }}>{'★'.repeat(r.rating)}{'☆'.repeat(5-r.rating)}</div>
+              <strong style={{ color: 'var(--ink)' }}>{r.name}</strong>
+              <div style={{ color: 'var(--copper)' }}>{'★'.repeat(r.rating)}{'☆'.repeat(5-r.rating)}</div>
             </div>
-            <p style={{ color: '#ddd', marginTop: 8 }}>{r.text}</p>
+            <p style={{ color: 'var(--muted)', marginTop: 8 }}>{r.text}</p>
             {r.image && (
               <div style={{ marginTop: 10 }}>
                 <img

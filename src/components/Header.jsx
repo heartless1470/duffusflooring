@@ -27,7 +27,7 @@ export default function Header() {
     <header className={isScrolled ? 'scrolled' : ''}>
       <div className="container nav-container">
         <nav>
-          <a href="#home" className="logo">Duffus <span>Flooring</span></a>
+          <a href="#home" className="logo"><span className="brand-mark" aria-hidden="true"><b></b><b></b><b></b></span><span className="brand-word">DUFFUS <small>FLOORING</small></span></a>
           <ul className="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Us</a></li>
@@ -35,6 +35,7 @@ export default function Header() {
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
+          <a href="#contact" className="btn btn-primary nav-quote">Get a quote <span aria-hidden="true">↗</span></a>
           <button
             className={`hamburger ${isOpen ? 'open' : ''}`}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
